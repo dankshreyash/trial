@@ -4,7 +4,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 store_name.txt
-knowledge_index.json
 knowledge_index.json.tmp
 *.pdf
 docs/*

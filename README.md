@@ -79,7 +79,7 @@ Replace `YOUR_CHATBOT_DOMAIN` with the deployed app's origin. The script opens t
 
 ## Deploy
 
-Deploy to Render, Railway, or a VPS with Python installed. Use `pip install -r requirements.txt` as the build/install command and `uvicorn app:app --host 0.0.0.0 --port $PORT` as the start command (on a VPS, use a fixed port such as `8000`). Set `OPENROUTER_API_KEY`, the desired OpenRouter model names, and `ALLOWED_ORIGINS` in the host's secret/environment settings. Include the generated `knowledge_index.json` in deployment storage or run ingestion on the host; the index and source documents are intentionally excluded from Git. Do not commit `.env`, API keys, or private documents.
+Deploy to Render, Railway, or a VPS with Python installed. Use `pip install -r requirements.txt` as the build/install command and `uvicorn app:app --host 0.0.0.0 --port $PORT` as the start command (on a VPS, use a fixed port such as `8000`). Set `OPENROUTER_API_KEY`, the desired OpenRouter model names, and `ALLOWED_ORIGINS` in the host's secret/environment settings. Commit the generated `knowledge_index.json` so the deployed app can retrieve document context; regenerate it with `python ingest.py --reset` and commit the updated index whenever the source content changes. The index contains extracted document text, so only deploy it if that content is safe to publish. Source documents remain excluded from Git by default. Do not commit `.env` or API keys.
 
 The built-in rate limiter is process-local. For multi-instance production deployments, use a shared rate-limit backend or an edge/API gateway limit.
 
