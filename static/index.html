@@ -452,7 +452,7 @@
       .then((response) => response.json())
       .then(({ configured }) => {
         const status = document.querySelector("#index-status");
-        status.textContent = configured ? "Index configured" : "Setup needed";
+        status.textContent = configured ? "Assistant ready" : "Setup needed";
         status.classList.toggle("not-ready", !configured);
       })
       .catch(() => {
@@ -569,7 +569,7 @@
       const indicator = document.createElement("div");
       indicator.className = "typing";
       indicator.setAttribute("role", "status");
-      indicator.setAttribute("aria-label", "Searching documents");
+      indicator.setAttribute("aria-label", "Thinking");
       for (let index = 0; index < 3; index += 1) indicator.append(document.createElement("span"));
       row.append(indicator);
       messages.append(row);
@@ -852,11 +852,15 @@
         if (!response.ok) throw new Error(result.detail || "Something went wrong. Please try again.");
         const answer = result.answer || "I don't have that information.";
         addMessage("assistant", answer, Array.isArray(result.sources) ? result.sources : []);
-        conversation.push({ role: "assistant", content: answer });
+        conversation.push({
+          role: "assistant",
+          content: answer,
+          reasoning_details: result.reasoning_details ?? undefined,
+        });
       } catch (error) {
         document.querySelector("#typing-row")?.remove();
         errorNote.textContent = error.name === "AbortError"
-          ? "Document search timed out. Please try again."
+          ? "The assistant timed out. Please try again."
           : error.message || "Couldn't reach the chat server. Try again in a moment.";
         errorNote.hidden = false;
       } finally {
